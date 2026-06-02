@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Hewan</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Matemasie&family=Markazi+Text:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header>
+    <div class="top-bar">
+        <div class="container auth-links">
+            Login | Daftar
+        </div>
+    </div>
+
+    <nav class="main-nav container">
+        <h1 class="logo">SiKakiEmpat</h1>
+    </nav>
+
+    <div class="sub-nav container">
+        <a href="index.html" style="text-decoration: none; color: inherit;">
+            <div class="home-link">🏠 Home</div>
+        </a>
+
+        <div class="category-toggle">
+            Semua Kategori ☰
+        </div>
+    </div>
+</header>
+
+
+<main class="container detail-container">
+
+    <!-- Gambar -->
+    <div class="detail-visual">
+        <img id="gambar" class="main-img">
+    </div>
+
+    <!-- Info -->
+    <div class="detail-info">
+        <h1 id="nama"></h1>
+        <p id="tersedia"></p>
+        <p id="harga" class="price-large"></p>
+
+        <p id="lokasi"></p>
+        <p id="ras"></p>
+        <p id="umur"></p>
+        <p id="jenisKelamin"></p>
+        <p id="vaksin"></p>
+
+        <div class="description">
+            <h3>Deskripsi</h3>
+            <p id="deskripsi"></p>
+        </div>
+
+        <a href="chat.html">
+            <button class="btn-buy">
+                Hubungi Penjual
+            </button>
+        </a>
+    </div>
+
+</main>
+
+
+<footer>
+    <div class="container footer-bottom">
+        “Empat Kaki, Seribu Kebahagiaan.” 🐾
+    </div>
+</footer>
+
+
+<script>
+
+const dataPet = {
+
+    /*kucing*/
+    ragdoll: {
+        nama: "Kucing Ragdoll",
+        tersedia: "available",
+        harga: "Rp4.800.000",
+        lokasi: "📍 Solo, Jawa Tengah",
+        ras: "Ras : Ragdoll",
+        umur: "Umur : 1 Tahun 6 Bulan",
+        jenisKelamin: "Jenis Kelamin : Betina",
+        vaksin: "Vaksin : Sudah Vaksin",
+        deskripsi: "Super lembut, penyayang dan sering mengikuti pemiliknya.",
+        gambar: "ragdoll.png"
+    },
+
+    persia: {
+        nama: "Persia Flatnose",
+        tersedia: "available",
+        harga: "Rp1.500.000",
+        lokasi: "📍 Malang, Jawa Timur",
+        ras: "Ras : Persia",
+        umur: "Umur : 6 Bulan",
+        jenisKelamin: "Jenis Kelamin : Jantan",
+        vaksin: "Vaksin : belum Vaksin",
+        deskripsi: "kalem banget, cocok buat yang suka kucing anteng di rumah.",
+        gambar: "persia.png"
+    },
+
+    bsh: {
+        nama: "BSH",
+        tersedia: "available",
+        harga: "Rp3.500.000",
+        lokasi: "📍 Bogor, Jawa Barat",
+        ras: "Ras : British Short Hair",
+        umur: "Umur : 1 tahunn",
+        jenisKelamin: "Jenis Kelamin : Jantan",
+        vaksin: "Vaksin : Sudah Vaksin",
+        deskripsi: "ekspresi muka selalu serius tapi sebenarnya manja.",
+        gambar: "bsh.png"
+    },
+
+    munchkin: {
+        nama: "Munchkin",
+        tersedia: "available",
+        harga: "Rp2.000.000",
+        lokasi: "📍 Bandung, Jawa Barat",
+        ras: "Ras : munchkin",
+        umur: "Umur : 7 Bulan",
+        jenisKelamin: "Jenis Kelamin : Betina",
+        vaksin: "Vaksin : Sudah Vaksin",
+        deskripsi: "Sangat aktif, suka lompat-lompat dan bermain",
+        gambar: "munchkin.png"
+    },
+
+    /*anjing*/
+    corgi: {
+    nama: "Anjing Corgi",
+    tersedia: "available",
+    harga: "Rp4.000.000",
+    lokasi: "📍 Bogor, Jawa Barat",
+    ras: "Ras : Pembroke Welsh Corgi",
+    umur: "Umur : 5 Bulan",
+    jenisKelamin: "Jenis Kelamin : Betina",
+    vaksin: "Vaksin : Sudah Vaksin",
+    deskripsi: "Anjing kecil, lucu, agak manja dan suka di perhatikan terus",
+    gambar: "corgi.png"
+},
+
+retriever: {
+    nama: "Anjing Golden Retriever",
+    tersedia: "available",
+    harga: "Rp4.300.000",
+    lokasi: "📍 DKI Jakarta",
+    ras: "Ras : Golden Retriever",
+    umur: "Umur : 6 Bulan",
+    jenisKelamin: "Jenis Kelamin : Jantan",
+    vaksin: "Vaksin : Sudah Vaksin",
+    deskripsi: "pintar, mudah di latih, cocok buat keluarga dengan anak kecil.",
+    gambar: "golden.png"
+},
+
+husky: {
+    nama: "Siberian Huskyy",
+    tersedia: "available",
+    harga: "Rp5.500.000",
+    lokasi: "📍 Subang, Jawa Barat",
+    ras: "Ras : Siberian Husky",
+    umur: "Umur : 4 Bulan",
+    jenisKelamin: "Jenis Kelamin : Jantan",
+    vaksin: "Vaksin : Sudah Vaksin",
+    deskripsi: "Ekspresinya lucu, mandiri tapi setia sama owner.",
+    gambar: "husky.png"
+},
+
+tzu: {
+    nama: "Shih Tzu",
+    tersedia: "available",
+    harga: "Rp2.500.000",
+    lokasi: "📍 Kupang",
+    ras: "Ras : Shih Tzu",
+    umur: "Umur : 2 Bulan",
+    jenisKelamin: "Jenis Kelamin : Betina",
+    vaksin: "Vaksin : Belum Vaksin",
+    deskripsi: "Aktif dan lincah, suka bermainan dengan mainan.",
+    gambar: "shih.png"
+},
+
+/*kelinci*/
+tan: {
+    nama: "Kelinci Tan",
+    tersedia: "available",
+    harga: "Rp800.000",
+    lokasi: "📍 Medan",
+    ras: "Ras : Tan",
+    umur: "Umur : 4 Bulan",
+    jenisKelamin: "Jenis Kelamin : Betina",
+    vaksin: "Vaksin : Sudah Vaksin",
+    deskripsi: "Kelinci kecil dengan telinga jatuh, lucu dan jinak.",
+    gambar: "tan.png"
+},
+
+lop: {
+    nama: "Kelinci Holland Lop",
+    tersedia: "available",
+    harga: "Rp750.000",
+    lokasi: "📍 Palembang",
+    ras: "Ras : Holland Lop",
+    umur: "Umur : 1 tahun 6Bulan",
+    jenisKelamin: "Jenis Kelamin : Betina",
+    vaksin: "Vaksin : Sudah Vaksin",
+    deskripsi: "Kelinci kecil dengan telinga jatuh, lucu dan jinak.",
+    gambar: "holland.png"
+},
+
+netherland: {
+    nama: "Netherland",
+    tersedia: "available",
+    harga: "Rp900.000",
+    lokasi: "📍 palu, Sulawesi Tengah",
+    ras: "Ras : Anggora",
+    umur: "Umur : 2 tahun",
+    jenisKelamin: "Jenis Kelamin : Jantan",
+    vaksin: "Vaksin : Sudah Vaksin",
+    deskripsi: "Memiliki bulu panjang dan lembut, cocok dipelihara di rumah.",
+    gambar: "netherland.png"
+},
+
+rabbit: {
+    nama: "rex Rabbit",
+    tersedia: "available",
+    harga: "Rp850.000",
+    lokasi: "📍 Depok, Jawa Barat",
+    ras: "Ras : Mini Rex",
+    umur: "Umur : 2 tahun 5 bulan",
+    jenisKelamin: "Jenis Kelamin : Betina",
+    vaksin: "Vaksin : Sudah Vaksin",
+    deskripsi: "Imut, dan jinak. suka di peluk dan mudah akrab",
+    gambar: "rex.png"
+}
+};
+
+
+const params = new URLSearchParams(window.location.search);
+const pet = params.get("pet");
+
+const hewan = dataPet[pet];
+
+document.getElementById("nama").innerText = hewan.nama;
+document.getElementById("tersedia").innerText = hewan.tersedia;
+document.getElementById("harga").innerText = hewan.harga;
+document.getElementById("lokasi").innerText = hewan.lokasi;
+document.getElementById("ras").innerText = hewan.ras;
+document.getElementById("umur").innerText = hewan.umur;
+document.getElementById("jenisKelamin").innerText = hewan.jenisKelamin;
+document.getElementById("vaksin").innerText = hewan.vaksin;
+document.getElementById("deskripsi").innerText = hewan.deskripsi;
+document.getElementById("gambar").src = hewan.gambar;
+
+</script>
+
+</body>
+</html>
